@@ -223,10 +223,10 @@ export default function InterviewSessionPage() {
     return (
         <div className="max-w-4xl mx-auto animate-fade-in">
             {/* Progress Bar */}
-            <div className="glass-card p-4 mb-6">
-                <div className="flex items-center justify-between mb-2">
+            <div className="glass-card p-3 sm:p-4 mb-6">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
                     <span className="text-sm text-dark-400">Question {currentQ + 1} of {questions.length}</span>
-                    <div className="flex items-center gap-4">
+                    <div className="flex items-center gap-3 sm:gap-4">
                         <span className="text-sm text-dark-400 flex items-center gap-1.5">
                             <Clock className="w-4 h-4" /> {formatTime(timer)}
                         </span>
@@ -241,7 +241,7 @@ export default function InterviewSessionPage() {
 
             {/* Question Card */}
             {currentQuestion && (
-                <div className="glass-card p-8 mb-6">
+                <div className="glass-card p-4 sm:p-8 mb-6">
                     <div className="flex items-start gap-4 mb-6">
                         <div className="w-10 h-10 rounded-xl bg-primary-500/15 flex items-center justify-center shrink-0">
                             <span className="text-primary-400 font-bold">{currentQ + 1}</span>
@@ -273,7 +273,7 @@ export default function InterviewSessionPage() {
                         <div className="space-y-4">
                             {/* Toggle Code/Voice mode for code questions */}
                             {currentQuestion.codeRequired && (
-                                <div className="flex items-center gap-3 pb-2">
+                                <div className="flex flex-wrap items-center gap-3 pb-2">
                                     <button
                                         onClick={() => { stopListening(); setShowCode(false); }}
                                         className={`text-sm font-medium px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 ${
@@ -409,7 +409,7 @@ export default function InterviewSessionPage() {
                                 </div>
                             )}
 
-                            <div className="flex items-center justify-between">
+                            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
                                 <button onClick={requestHint} disabled={hintLoading || hints.length >= 3} className="btn-ghost text-sm text-amber-400">
                                     {hintLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Lightbulb className="w-4 h-4" />}
                                     Hint ({3 - hints.length} left)

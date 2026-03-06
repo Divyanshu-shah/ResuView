@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { Link } from 'react-router-dom';
-import { FileText, Mic, BarChart3, Sparkles, ArrowRight, Check, Zap, Shield, Globe, Users, TrendingUp, Award, Star } from 'lucide-react';
+import { FileText, Mic, BarChart3, Sparkles, ArrowRight, Check, Zap, Shield, Globe, Users, TrendingUp, Award, Star, Menu, X } from 'lucide-react';
 import { motion, useScroll, useSpring, useTransform, useMotionValue, useInView, AnimatePresence } from 'framer-motion';
 import AnimatedSection, { AnimatedItem } from '../components/common/AnimatedSection';
 import WarpBackground from '../components/common/WarpBackground';
@@ -513,6 +513,7 @@ export default function LandingPage() {
         damping: 25,
         restDelta: 0.001
     });
+    const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
     // Parallax values for hero image
     const heroImageY = useTransform(scrollYProgress, [0, 0.3], [0, -60]);
@@ -557,7 +558,7 @@ export default function LandingPage() {
                         initial={{ opacity: 0, x: 20 }}
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ duration: 0.6, ease, delay: 0.1 }}
-                        className="flex items-center gap-6"
+                        className="hidden md:flex items-center gap-6"
                     >
                         <Link to="/learn-more" className="text-sm font-medium text-dark-400 hover:text-white transition-colors">Learn More</Link>
                         <Link to="/contact" className="text-sm font-medium text-dark-400 hover:text-white transition-colors">Contact</Link>
@@ -574,7 +575,27 @@ export default function LandingPage() {
                             </MagneticButton>
                         </Link>
                     </motion.div>
+
+                    {/* Mobile menu button */}
+                    <button
+                        className="md:hidden text-dark-300 hover:text-white p-2"
+                        onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                    >
+                        {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+                    </button>
                 </div>
+
+                {/* Mobile menu */}
+                {mobileMenuOpen && (
+                    <div className="md:hidden border-t border-dark-800/30 bg-dark-950/95 backdrop-blur-xl px-4 py-4 space-y-3 animate-fade-in">
+                        <Link to="/learn-more" className="block text-sm font-medium text-dark-300 hover:text-white py-2" onClick={() => setMobileMenuOpen(false)}>Learn More</Link>
+                        <Link to="/contact" className="block text-sm font-medium text-dark-300 hover:text-white py-2" onClick={() => setMobileMenuOpen(false)}>Contact</Link>
+                        <Link to="/login" className="block text-sm font-medium text-dark-300 hover:text-white py-2" onClick={() => setMobileMenuOpen(false)}>Sign In</Link>
+                        <Link to="/register" className="block" onClick={() => setMobileMenuOpen(false)}>
+                            <button className="btn-primary text-sm py-2 px-6 w-full">Get Started <ArrowRight className="w-4 h-4 ml-1" /></button>
+                        </Link>
+                    </div>
+                )}
             </header>
 
             {/* ═══════════ HERO ═══════════ */}
@@ -596,7 +617,7 @@ export default function LandingPage() {
                         AI-Powered Career Preparation Platform
                     </motion.div>
 
-                    <h1 className="text-6xl sm:text-7xl lg:text-8xl font-black leading-[1.1] mb-8 tracking-tight text-white">
+                    <h1 className="text-4xl sm:text-6xl lg:text-8xl font-black leading-[1.1] mb-8 tracking-tight text-white">
                         <WordReveal text="Ace Your Next" delay={0.3} staggerDelay={0.1} />
                         <span className="block py-2">
                             <span className="gradient-text-shimmer drop-shadow-[0_0_30px_rgba(57,255,20,0.4)]">
@@ -625,7 +646,7 @@ export default function LandingPage() {
                                 <motion.button
                                     whileHover={{ scale: 1.05, boxShadow: "0 20px 40px -10px rgba(57, 255, 20, 0.5)" }}
                                     whileTap={{ scale: 0.98 }}
-                                    className="btn-primary text-xl px-12 py-5 group bg-primary-600"
+                                    className="btn-primary text-base sm:text-xl px-6 sm:px-12 py-4 sm:py-5 group bg-primary-600"
                                 >
                                     Start Free <ArrowRight className="w-6 h-6 ml-2 group-hover:translate-x-2 transition-transform duration-300" />
                                 </motion.button>
@@ -636,7 +657,7 @@ export default function LandingPage() {
                                 <motion.button
                                     whileHover={{ scale: 1.05, backgroundColor: "rgba(30, 41, 59, 0.8)" }}
                                     whileTap={{ scale: 0.98 }}
-                                    className="btn-secondary text-xl px-12 py-5 border-dark-700/50"
+                                    className="btn-secondary text-base sm:text-xl px-6 sm:px-12 py-4 sm:py-5 border-dark-700/50"
                                 >
                                     Learn More
                                 </motion.button>
@@ -663,7 +684,7 @@ export default function LandingPage() {
                             <div className="absolute inset-0 bg-gradient-to-r from-primary-600/10 to-accent-600/10" />
 
                             {/* Floating stat cards */}
-                            <div className="absolute bottom-6 left-6 right-6 flex flex-wrap gap-4">
+                            <div className="absolute bottom-4 sm:bottom-6 left-4 sm:left-6 right-4 sm:right-6 flex flex-wrap gap-2 sm:gap-4">
                                 {[
                                     { icon: Check, color: 'accent', title: 'ATS Score: 92%', sub: 'Resume Optimized', delay: 0.3 },
                                     { icon: Mic, color: 'primary', title: 'Interview: 87/100', sub: 'Top 15% Globally', delay: 0.5 },
@@ -676,7 +697,7 @@ export default function LandingPage() {
                                         viewport={{ once: true }}
                                         transition={{ delay: card.delay, duration: 0.6, ease: [0.33, 1, 0.68, 1] }}
                                         whileHover={{ y: -5, scale: 1.05 }}
-                                        className={`glass-card px-5 py-3 flex items-center gap-3 cursor-default ${idx === 2 ? 'hidden sm:flex' : ''}`}
+                                        className={`glass-card px-3 sm:px-5 py-2 sm:py-3 flex items-center gap-2 sm:gap-3 cursor-default ${idx === 2 ? 'hidden sm:flex' : ''}`}
                                     >
                                         <div className={`w-10 h-10 rounded-xl bg-${card.color}-500/20 flex items-center justify-center`}>
                                             <card.icon className={`w-5 h-5 text-${card.color}-400`} />
@@ -963,7 +984,7 @@ export default function LandingPage() {
                         <motion.div
                             whileHover={{ boxShadow: "0 30px 80px -20px rgba(57, 255, 20, 0.3)" }}
                             transition={{ duration: 0.6, ease }}
-                            className="glass-card bg-gradient-to-br from-primary-600/20 via-accent-600/10 to-transparent p-12 sm:p-16 text-center relative overflow-hidden border-dark-700/30 rounded-[3rem]"
+                            className="glass-card bg-gradient-to-br from-primary-600/20 via-accent-600/10 to-transparent p-6 sm:p-12 lg:p-16 text-center relative overflow-hidden border-dark-700/30 rounded-2xl sm:rounded-[3rem]"
                         >
                             <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-primary-500/10 rounded-full translate-x-1/2 -translate-y-1/2" style={{ filter: 'blur(100px)' }} />
                             <FloatingParticles count={5} />
@@ -994,7 +1015,7 @@ export default function LandingPage() {
                                 <span className="text-sm text-dark-300 ml-2">10,000+ students trust us</span>
                             </motion.div>
 
-                            <h2 className="text-4xl sm:text-6xl font-black mb-8 text-white leading-tight relative z-10">
+                            <h2 className="text-3xl sm:text-5xl lg:text-6xl font-black mb-8 text-white leading-tight relative z-10">
                                 Prepare Like a{' '}
                                 <LetterReveal text="Pro" className="gradient-text-shimmer" delay={0.15} staggerDelay={0.06} />
                                 .
@@ -1006,7 +1027,7 @@ export default function LandingPage() {
                                     <motion.button
                                         whileHover={{ scale: 1.05 }}
                                         whileTap={{ scale: 0.98 }}
-                                        className="btn-primary text-2xl px-16 py-6 shadow-[0_20px_60px_-15px_rgba(57,255,20,0.6)] relative z-10"
+                                        className="btn-primary text-lg sm:text-2xl px-8 sm:px-16 py-4 sm:py-6 shadow-[0_20px_60px_-15px_rgba(57,255,20,0.6)] relative z-10"
                                     >
                                         Start Your Journey
                                     </motion.button>

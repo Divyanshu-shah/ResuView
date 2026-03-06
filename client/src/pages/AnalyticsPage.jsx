@@ -57,7 +57,7 @@ export default function AnalyticsPage() {
 
     return (
         <div className="space-y-8 animate-fade-in pb-20">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                 <div>
                     <h1 className="text-3xl font-bold text-dark-100">Performance <span className="gradient-text">Insights</span></h1>
                     <p className="text-dark-400 mt-1">Deep dive into your interview readiness and skill growth</p>

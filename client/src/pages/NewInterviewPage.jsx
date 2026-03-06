@@ -94,7 +94,7 @@ export default function NewInterviewPage() {
             {/* Difficulty */}
             <div>
                 <h2 className="text-lg font-semibold text-dark-100 mb-4">Difficulty Level</h2>
-                <div className="grid grid-cols-3 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     {difficulties.map((d) => (
                         <button key={d.value} type="button" onClick={() => setDifficulty(d.value)}
                             className={`p-4 rounded-xl border-2 transition-all text-center ${difficulty === d.value ? 'border-primary-500 bg-primary-500/10' : 'border-dark-700/50 bg-dark-800/30 hover:border-dark-600'

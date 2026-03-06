@@ -42,7 +42,7 @@ export default function ProfilePage() {
             </div>
 
             {/* Avatar & Info */}
-            <div className="glass-card p-8 flex items-center gap-6">
+            <div className="glass-card p-6 sm:p-8 flex flex-col sm:flex-row items-center gap-6">
                 <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-primary-500 to-accent-500 flex items-center justify-center text-3xl font-bold text-white shrink-0">
                     {user?.name?.charAt(0)?.toUpperCase() || 'U'}
                 </div>

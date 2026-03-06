@@ -39,7 +39,7 @@ export default function OfferLetterPage() {
     return (
         <div className="max-w-4xl mx-auto space-y-8 animate-fade-in pb-20">
             {/* Header Actions */}
-            <div className="flex items-center justify-between no-print">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 no-print">
                 <div className="flex items-center gap-3">
                     <Link to={`/interviews/${id}/scorecard`} className="btn-ghost p-2">
                         <ArrowLeft className="w-5 h-5" />
@@ -64,12 +64,12 @@ export default function OfferLetterPage() {
             </div>
 
             {/* The Actual Letter */}
-            <div ref={letterRef} className="bg-white text-gray-900 p-12 sm:p-20 shadow-2xl rounded-sm font-serif min-h-[1056px] relative overflow-hidden">
+            <div ref={letterRef} className="bg-white text-gray-900 p-6 sm:p-12 lg:p-20 shadow-2xl rounded-sm font-serif min-h-[600px] sm:min-h-[1056px] relative overflow-hidden">
                 {/* Confetti styling background (subtle) */}
                 <div className="absolute top-0 right-0 w-64 h-64 bg-primary-500/5 rotate-45 translate-x-32 -translate-y-32" />
 
                 {/* Letterhead */}
-                <div className="flex justify-between items-start mb-16 relative z-10">
+                <div className="flex flex-col sm:flex-row justify-between items-start gap-6 mb-10 sm:mb-16 relative z-10">
                     <div>
                         <div className="text-3xl font-black tracking-tighter text-black flex items-center gap-2 mb-2">
                             <div className="w-8 h-8 bg-black rounded-lg flex items-center justify-center">
@@ -107,7 +107,7 @@ export default function OfferLetterPage() {
                         collaborative mindset, we are delighted to extend this mock offer of employment to join the <strong>{offer.companyName}</strong> team.
                     </p>
 
-                    <div className="grid grid-cols-2 gap-8 my-10 bg-gray-50 p-6 rounded-lg border border-gray-100 font-sans">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8 my-6 sm:my-10 bg-gray-50 p-4 sm:p-6 rounded-lg border border-gray-100 font-sans">
                         <div>
                             <p className="text-[10px] uppercase text-gray-400 font-bold mb-1">Position</p>
                             <p className="font-bold">{offer.interviewTitle}</p>

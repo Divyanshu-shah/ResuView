@@ -36,10 +36,10 @@ export default function ScorecardPage() {
     return (
         <div className="max-w-4xl mx-auto space-y-8 animate-fade-in">
             {/* Header */}
-            <div className="flex items-center justify-between">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
                     <button onClick={() => navigate('/interviews')} className="btn-ghost p-2"><ArrowLeft className="w-5 h-5" /></button>
-                    <h1 className="text-2xl font-bold text-dark-100">Interview Scorecard</h1>
+                    <h1 className="text-xl sm:text-2xl font-bold text-dark-100">Interview Scorecard</h1>
                 </div>
                 <Link to="/interviews/new" className="btn-accent text-sm py-2"><RefreshCw className="w-4 h-4" /> Retry</Link>
             </div>
@@ -128,7 +128,7 @@ export default function ScorecardPage() {
             )}
 
             {/* Actions */}
-            <div className="flex items-center justify-center gap-4">
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                 <Link to="/interviews" className="btn-secondary">Back to Interviews</Link>
                 <Link to="/interviews/new" className="btn-primary">Practice Again <ArrowLeft className="w-4 h-4 rotate-180" /></Link>
             </div>

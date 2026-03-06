@@ -1,9 +1,10 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useScroll, useSpring } from 'framer-motion';
 import {
     Sparkles, ArrowRight, FileText, Mic, BarChart3, Shield, Zap, Globe, Check,
     Users, Brain, Code2, MessageSquare, Target, Layers, Award, TrendingUp,
-    ArrowLeft, BookOpen, Cpu, Lightbulb, GraduationCap
+    ArrowLeft, BookOpen, Cpu, Lightbulb, GraduationCap, Menu, X
 } from 'lucide-react';
 import AnimatedSection, { AnimatedItem } from '../components/common/AnimatedSection';
 import WarpBackground from '../components/common/WarpBackground';
@@ -84,6 +85,7 @@ const techStack = [
 export default function LearnMorePage() {
     const { scrollYProgress } = useScroll();
     const scaleX = useSpring(scrollYProgress, { stiffness: 80, damping: 25, restDelta: 0.001 });
+    const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
     return (
         <div className="min-h-screen bg-dark-950 selection:bg-primary-500/30 overflow-x-hidden">
@@ -125,7 +127,7 @@ export default function LearnMorePage() {
                         initial={{ opacity: 0, x: 20 }}
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ duration: 0.6, ease, delay: 0.1 }}
-                        className="flex items-center gap-6"
+                        className="hidden md:flex items-center gap-6"
                     >
                         <Link to="/" className="text-sm font-medium text-dark-400 hover:text-white transition-colors flex items-center gap-1">
                             <ArrowLeft className="w-4 h-4" /> Home
@@ -141,7 +143,21 @@ export default function LearnMorePage() {
                             </motion.button>
                         </Link>
                     </motion.div>
+
+                    <button className="md:hidden text-dark-300 hover:text-white p-2" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
+                        {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+                    </button>
                 </div>
+
+                {mobileMenuOpen && (
+                    <div className="md:hidden border-t border-dark-800/30 bg-dark-950/95 backdrop-blur-xl px-4 py-4 space-y-3 animate-fade-in">
+                        <Link to="/" className="block text-sm font-medium text-dark-300 hover:text-white py-2" onClick={() => setMobileMenuOpen(false)}><ArrowLeft className="w-4 h-4 inline mr-1" /> Home</Link>
+                        <Link to="/contact" className="block text-sm font-medium text-dark-300 hover:text-white py-2" onClick={() => setMobileMenuOpen(false)}>Contact</Link>
+                        <Link to="/register" className="block" onClick={() => setMobileMenuOpen(false)}>
+                            <button className="btn-primary text-sm py-2 px-6 w-full">Get Started <ArrowRight className="w-4 h-4 ml-1" /></button>
+                        </Link>
+                    </div>
+                )}
             </header>
 
             {/* ═══ Hero ═══ */}
@@ -160,7 +176,7 @@ export default function LearnMorePage() {
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.7, ease, delay: 0.2 }}
-                        className="text-5xl sm:text-6xl lg:text-7xl font-black leading-[1.1] mb-6 tracking-tight text-white"
+                        className="text-4xl sm:text-5xl lg:text-7xl font-black leading-[1.1] mb-6 tracking-tight text-white"
                     >
                         Everything Inside{' '}
                         <span className="gradient-text-shimmer">ResuView</span>
@@ -523,7 +539,7 @@ export default function LearnMorePage() {
                     <motion.div
                         whileHover={{ scale: 1.01 }}
                         transition={{ duration: 0.4, ease }}
-                        className="glass-card bg-gradient-to-br from-primary-600/20 via-accent-600/10 to-transparent p-16 sm:p-20 text-center relative overflow-hidden border-dark-700/30 rounded-[3rem]"
+                        className="glass-card bg-gradient-to-br from-primary-600/20 via-accent-600/10 to-transparent p-8 sm:p-16 lg:p-20 text-center relative overflow-hidden border-dark-700/30 rounded-2xl sm:rounded-[3rem]"
                     >
                         <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-primary-500/10 rounded-full translate-x-1/2 -translate-y-1/2" style={{ filter: 'blur(100px)' }} />
 

@@ -249,7 +249,7 @@ export default function ResumeEditorPage() {
                         )}
                     </div>
                 </div>
-                <div className="flex gap-2">
+                <div className="flex flex-wrap gap-2">
                     <button type="button" onClick={analyzeATS} disabled={aiLoading.ats} className="btn-secondary text-sm py-2">
                         {aiLoading.ats ? <Loader2 className="w-4 h-4 animate-spin" /> : <Eye className="w-4 h-4" />} ATS Check
                     </button>
@@ -265,7 +265,7 @@ export default function ResumeEditorPage() {
                 </div>
             </div>
 
-            <form onSubmit={handleSubmit(onSubmit)} className="space-y-5 grid lg:grid-cols-3 gap-6 items-start">
+            <form onSubmit={handleSubmit(onSubmit)} className="space-y-5 grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
                 <div className="lg:col-span-2 space-y-5">
                     {/* Meta */}
                     <div className="glass-card p-5">

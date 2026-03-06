@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Mail, Phone, MapPin, Send, Sparkles, ArrowLeft, MessageSquare, Clock, Globe, CheckCircle2 } from 'lucide-react';
+import { Mail, Phone, MapPin, Send, Sparkles, ArrowLeft, MessageSquare, Clock, Globe, CheckCircle2, Menu, X } from 'lucide-react';
 import toast from 'react-hot-toast';
 import api from '../services/api';
 import WarpBackground from '../components/common/WarpBackground';
@@ -60,6 +60,7 @@ export default function ContactPage() {
     const [sending, setSending] = useState(false);
     const [sent, setSent] = useState(false);
     const [openFaq, setOpenFaq] = useState(null);
+    const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -115,7 +116,7 @@ export default function ContactPage() {
                         initial={{ opacity: 0, x: 20 }}
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ duration: 0.6, ease, delay: 0.1 }}
-                        className="flex items-center gap-6"
+                        className="hidden md:flex items-center gap-6"
                     >
                         <Link to="/" className="text-sm font-medium text-dark-400 hover:text-white transition-colors flex items-center gap-1">
                             <ArrowLeft className="w-4 h-4" /> Home
@@ -131,7 +132,21 @@ export default function ContactPage() {
                             </motion.button>
                         </Link>
                     </motion.div>
+
+                    <button className="md:hidden text-dark-300 hover:text-white p-2" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
+                        {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+                    </button>
                 </div>
+
+                {mobileMenuOpen && (
+                    <div className="md:hidden border-t border-dark-800/30 bg-dark-950/95 backdrop-blur-xl px-4 py-4 space-y-3 animate-fade-in">
+                        <Link to="/" className="block text-sm font-medium text-dark-300 hover:text-white py-2" onClick={() => setMobileMenuOpen(false)}><ArrowLeft className="w-4 h-4 inline mr-1" /> Home</Link>
+                        <Link to="/login" className="block text-sm font-medium text-dark-300 hover:text-white py-2" onClick={() => setMobileMenuOpen(false)}>Sign In</Link>
+                        <Link to="/register" className="block" onClick={() => setMobileMenuOpen(false)}>
+                            <button className="btn-primary text-sm py-2 px-6 w-full">Get Started</button>
+                        </Link>
+                    </div>
+                )}
             </header>
 
             {/* Hero */}
@@ -150,7 +165,7 @@ export default function ContactPage() {
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.7, ease, delay: 0.2 }}
-                        className="text-5xl sm:text-6xl lg:text-7xl font-black leading-[1.1] mb-6 tracking-tight text-white"
+                        className="text-4xl sm:text-5xl lg:text-7xl font-black leading-[1.1] mb-6 tracking-tight text-white"
                     >
                         We'd Love to{' '}
                         <span className="gradient-text-shimmer">Hear From You</span>
